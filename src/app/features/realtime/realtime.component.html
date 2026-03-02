@@ -1,0 +1,27 @@
+<div class="dashboard">
+  <div class="card">
+    <header class="card-header">
+      <h2>Firebase Realtime Database</h2>
+      <p class="muted">Add users and watch updates live</p>
+    </header>
+
+    <div class="add-row">
+      <input
+        class="input"
+        [(ngModel)]="name"
+        placeholder="Enter name"
+        (keyup.enter)="addUser()"
+      />
+      <button class="btn add" (click)="addUser()" [disabled]="!(name && name.trim())">Add User</button>
+    </div>
+
+    <ul class="todo-list user-list">
+      <li *ngFor="let user of users" class="todo-item">
+        <span class="title">{{ user.name }}</span>
+        <span class="meta">{{ user.createdAt }}</span>
+      </li>
+    </ul>
+
+    <p class="empty" *ngIf="!users || users.length === 0">No users yet — add one to get started.</p>
+  </div>
+</div>

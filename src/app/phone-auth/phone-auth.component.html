@@ -1,0 +1,19 @@
+<h2>Phone Authentication</h2>
+
+<input type="text"
+       placeholder="+91XXXXXXXXXX"
+       [(ngModel)]="phoneNumber">
+
+<button (click)="sendOTP()">Send OTP</button>
+
+<br><br>
+
+<input type="text"
+       placeholder="Enter OTP"
+       [(ngModel)]="otp">
+
+<button (click)="verifyOTP()">Verify OTP</button>
+
+<br><br>
+
+<div id="recaptcha-container"></div>

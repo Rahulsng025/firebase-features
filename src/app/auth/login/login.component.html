@@ -1,0 +1,23 @@
+<div class="login-page">
+  <div class="login-card" role="form" aria-labelledby="login-title">
+    <div class="brand">
+      <div class="logo">FB</div>
+      <div>
+        <h2 id="login-title">Welcome Back</h2>
+        <p class="subtitle">Sign in to continue to your dashboard</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input class="form-input" [(ngModel)]="email" type="email" placeholder="Email" />
+    </div>
+
+    <div class="form-group">
+      <input class="form-input" [(ngModel)]="password" type="password" placeholder="Password" />
+    </div>
+
+    <button class="btn" (click)="login()">Login</button>
+
+    <p class="bottom">Don't have an account? <a routerLink="/register">Register here</a></p>
+  </div>
+</div>

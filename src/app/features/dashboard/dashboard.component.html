@@ -1,0 +1,38 @@
+<div class="dashboard">
+  <div class="card">
+    <header class="card-header">
+      <h2>🔥 Angular Firebase Todo</h2>
+      <p class="muted">Quickly add and manage your tasks</p>
+    </header>
+
+    <div class="add-row">
+      <input
+        class="input"
+        type="text"
+        [(ngModel)]="newTodo"
+        placeholder="What do you want to do?"
+        (keyup.enter)="addTodo()"
+      />
+      <button class="btn add" (click)="addTodo()" [disabled]="!(newTodo && newTodo.trim())">Add</button>
+    </div>
+
+    <ul class="todo-list">
+      <li *ngFor="let todo of (todos$ | async)" class="todo-item">
+        <ng-container *ngIf="editingId !== todo.id; else editMode">
+          <span class="title">{{ todo.title }}</span>
+          <div class="actions">
+            <button class="btn edit" (click)="startEdit(todo)" aria-label="Edit">✎</button>
+            <button class="btn delete" (click)="deleteTodo(todo.id!)" aria-label="Delete">✕</button>
+          </div>
+        </ng-container>
+        <ng-template #editMode>
+          <input class="input edit-input" type="text" [(ngModel)]="editText" (keyup.enter)="saveEdit(todo)" />
+          <button class="btn save" (click)="saveEdit(todo)">Save</button>
+          <button class="btn cancel" (click)="cancelEdit()">Cancel</button>
+        </ng-template>
+      </li>
+    </ul>
+
+    <p class="empty" *ngIf="(todos$ | async)?.length === 0">No todos yet — add your first task.</p>
+  </div>
+</div>
