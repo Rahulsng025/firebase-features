@@ -20,11 +20,11 @@ export class RegisterComponent {
 
   register(){
     if(!this.email?.trim()){
-      alert('Please enter a valid email address.');
+      alert('Please enter a valid email address');
       return;
     }
     this.authService.register(this.email, this.password).then(() => {
-      this.router.navigate(['/login']);
+      this.router.navigate(['/']);
     })
     .catch(error => {
       console.error('Error registering user:', error);
